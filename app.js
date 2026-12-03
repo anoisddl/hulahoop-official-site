@@ -5,7 +5,7 @@ const screens = [
     meta: "推荐首页",
     code: "01",
     name: "HOME",
-    src: "./assets/product-home.png",
+    src: "./assets/product-home.webp",
     alt: "呼拉圈推荐首页：精选短剧与内容推荐"
   },
   {
@@ -14,7 +14,7 @@ const screens = [
     meta: "剧场发现",
     code: "02",
     name: "THEATER",
-    src: "./assets/product-theater.png",
+    src: "./assets/product-theater.webp",
     alt: "呼拉圈剧场发现页：题材分类与短剧推荐"
   },
   {
@@ -23,7 +23,7 @@ const screens = [
     meta: "剧目详情",
     code: "03",
     name: "DRAMA DETAIL",
-    src: "./assets/product-detail.png",
+    src: "./assets/product-detail.webp",
     alt: "呼拉圈剧目详情页：剧集介绍与选集信息"
   },
   {
@@ -32,7 +32,7 @@ const screens = [
     meta: "沉浸播放",
     code: "04",
     name: "IMMERSIVE PLAYER",
-    src: "./assets/product-player.png",
+    src: "./assets/product-player.webp",
     alt: "呼拉圈沉浸播放页：竖屏短剧观看界面"
   }
 ];
@@ -141,27 +141,165 @@ dialog.addEventListener("click", (event) => {
 const posterStage = document.querySelector(".hero");
 const heroPosters = posterStage ? Array.from(posterStage.querySelectorAll(".hero-poster")) : [];
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function setupProductCards() {
+  const track = document.getElementById("moment-track");
+  const scene = track.closest(".moments");
+  const slides = Array.from(track.children);
+  const captions = Array.from(scene.querySelectorAll(".moment-copy"));
+  const links = Array.from(document.querySelectorAll(".moment-nav a"));
+  let active = -1;
+  let visibleCaption = 0;
+  let captionTimer;
+  let scrollFrame;
+  let lastCardWheel = -Infinity;
+
+  function centeredOffset(slide) {
+    return slide.offsetLeft + (slide.offsetWidth - track.clientWidth) / 2;
+  }
+
+  function syncCaption() {
+    if (captionTimer !== undefined || visibleCaption === active) return;
+    const outgoing = captions[visibleCaption];
+    outgoing.classList.remove("is-current");
+    outgoing.setAttribute("aria-hidden", "true");
+
+    function showCurrentCaption() {
+      captionTimer = undefined;
+      visibleCaption = active;
+      captions[visibleCaption].classList.add("is-current");
+      captions[visibleCaption].removeAttribute("aria-hidden");
+    }
+
+    if (reducedMotionQuery.matches) showCurrentCaption();
+    else captionTimer = window.setTimeout(showCurrentCaption, 240);
+  }
+
+  function syncPosition() {
+    const left = track.scrollLeft;
+    const next = slides.reduce((nearest, slide, index) => {
+      return Math.abs(centeredOffset(slide) - left) < Math.abs(centeredOffset(slides[nearest]) - left) ? index : nearest;
+    }, 0);
+    if (next === active) return;
+    active = next;
+    scene.dataset.current = String(active);
+    slides.forEach((slide, index) => {
+      const selected = index === active;
+      slide.classList.toggle("is-current", selected);
+      slide.classList.toggle("is-distant", Math.abs(index - active) > 1);
+      const preview = slide.querySelector(".moment-screen");
+      if (preview) preview.tabIndex = selected ? 0 : -1;
+    });
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    syncCaption();
+  }
+
+  function scrollToSlide(index) {
+    const slide = slides[index];
+    if (!slide) return;
+    track.scrollTo({ left: centeredOffset(slide), behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
+  }
+
+  track.addEventListener("click", (event) => {
+    const index = slides.indexOf(event.target.closest(".moment-feature"));
+    if (index !== -1 && index !== active) scrollToSlide(index);
+  });
+  links.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      scrollToSlide(index);
+    });
+  });
+  track.addEventListener("keydown", (event) => {
+    if (event.target !== track) return;
+    const next = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: slides.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    scrollToSlide(next);
+  });
+  track.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || event.shiftKey || !event.cancelable || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    const now = performance.now();
+    if (now - lastCardWheel < 360) {
+      event.preventDefault();
+      return;
+    }
+
+    const next = active + Math.sign(event.deltaY);
+    if (!slides[next]) return;
+    event.preventDefault();
+    lastCardWheel = now;
+    scrollToSlide(next);
+  }, { passive: false });
+  track.addEventListener("scroll", () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = undefined;
+      syncPosition();
+    });
+  }, { passive: true });
+  syncPosition();
+}
+
+setupProductCards();
+
 let posterAnimations = [];
+let heroOnScreen = true;
 let posterResizeTimer;
 let pointerFrame;
 let lastPointerEvent;
+
+function watchProductCopy() {
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      reveal.unobserve(target);
+      if (reducedMotionQuery.matches) return;
+
+      const lines = target.querySelectorAll(".section-kicker, .moment-label, h2, h3, p:not(.section-kicker)");
+      lines.forEach((line, index) => {
+        const isTitle = line.matches("h2, h3");
+        line.animate([
+          { opacity: .18, translate: `0 ${isTitle ? 17 : 9}px` },
+          { opacity: 1, translate: "0 0" }
+        ], {
+          duration: isTitle ? 660 : 500,
+          delay: index * 95,
+          easing: isTitle ? "cubic-bezier(.19,1,.31,1)" : "cubic-bezier(.25,.75,.35,1)",
+          fill: "backwards"
+        });
+      });
+    });
+  }, { threshold: .16, rootMargin: "0px 0px -24px" });
+
+  document.querySelectorAll(".experience .section-heading, .moments-heading, .download-copy")
+    .forEach((block) => reveal.observe(block));
+}
+
+watchProductCopy();
 
 function startHeroCopyMotion() {
   if (reducedMotionQuery.matches || !Element.prototype.animate) return;
 
   const introParts = [
-    { element: document.querySelector(".hero .eyebrow"), duration: 760, delay: 30, easing: "cubic-bezier(.22,.72,.28,1)", y: 9, blur: 6 },
-    { element: document.querySelector(".hero h1"), duration: 1320, delay: 90, easing: "cubic-bezier(.18,.9,.24,1)", y: 24, blur: 12, scale: .98 },
-    { element: document.querySelector(".hero-lede"), duration: 1120, delay: 390, easing: "cubic-bezier(.3,.66,.34,1)", y: 14, blur: 7 },
-    { element: document.querySelector(".hero-actions"), duration: 900, delay: 610, easing: "cubic-bezier(.28,.7,.3,1)", y: 10, blur: 5 }
+    { element: document.querySelector(".hero .eyebrow"), duration: 460, delay: 0, easing: "cubic-bezier(.22,.72,.28,1)", y: 9 },
+    { element: document.querySelector(".hero h1"), duration: 650, delay: 30, easing: "cubic-bezier(.18,.9,.24,1)", y: 18, scale: .98 },
+    { element: document.querySelector(".hero-lede"), duration: 580, delay: 110, easing: "cubic-bezier(.3,.66,.34,1)", y: 12 },
+    { element: document.querySelector(".hero-actions"), duration: 490, delay: 170, easing: "cubic-bezier(.28,.7,.3,1)", y: 8 }
   ];
 
-  introParts.forEach(({ element, duration, delay, easing, y, blur, scale = 1 }) => {
+  introParts.forEach(({ element, duration, delay, easing, y, scale = 1 }) => {
     if (!element) return;
     element.animate([
-      { opacity: 0, filter: `blur(${blur}px)`, transform: `translate3d(0, ${y}px, 0) scale(${scale})` },
-      { opacity: .68, offset: .62 },
-      { opacity: 1, filter: "blur(0)", transform: "translate3d(0, 0, 0) scale(1)" }
+      { opacity: .5, transform: `translate3d(0, ${y}px, 0) scale(${scale})` },
+      { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
     ], { duration, delay, easing, fill: "backwards" });
   });
 }
@@ -182,8 +320,13 @@ function startHeroPosterMotion() {
 
   heroPosters.forEach((poster, position) => {
     const rect = poster.getBoundingClientRect();
-    const offsetX = rect.left + rect.width / 2 - centerX;
-    const offsetY = rect.top + rect.height / 2 - centerY;
+    const posterX = rect.left + rect.width / 2;
+    const posterY = rect.top + rect.height / 2;
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const insetX = rect.width * finalScale / 2 + 12;
+    const insetY = rect.height * finalScale / 2 + 12;
+    const endX = clamp(centerX + (posterX - centerX) * 1.37, stageRect.left + insetX, stageRect.right - insetX);
+    const endY = clamp(centerY + (posterY - centerY) * 1.37, stageRect.top + insetY, stageRect.bottom - insetY);
     const keyframes = [
       { offset: 0, opacity: 0 },
       { offset: .19, opacity: .58 },
@@ -191,12 +334,13 @@ function startHeroPosterMotion() {
       { offset: .8, opacity: .8 },
       { offset: 1, opacity: 0 }
     ].map(({ offset, opacity }) => {
-      const travel = -1 + 1.37 * offset;
       const scale = .08 + (finalScale - .08) * offset;
+      const x = centerX + (endX - centerX) * offset - posterX;
+      const y = centerY + (endY - centerY) * offset - posterY;
       return {
         offset,
         opacity,
-        transform: `translate3d(${offsetX * travel}px, ${offsetY * travel}px, 0) scale(${scale})`
+        transform: `translate3d(${x}px, ${y}px, 0) scale(${scale})`
       };
     });
 
@@ -208,6 +352,7 @@ function startHeroPosterMotion() {
       fill: "both"
     }));
   });
+  if (!heroOnScreen) posterAnimations.forEach((animation) => animation.pause());
 }
 
 function resetHeroPointer() {
@@ -252,6 +397,12 @@ if (posterStage && heroPosters.length) {
   posterStage.addEventListener("pointermove", moveHeroWithPointer, { passive: true });
   posterStage.addEventListener("pointerleave", resetHeroPointer, { passive: true });
   window.addEventListener("resize", scheduleHeroPosterMotion, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      heroOnScreen = entry.isIntersecting;
+      posterAnimations.forEach((animation) => heroOnScreen ? animation.play() : animation.pause());
+    }).observe(posterStage);
+  }
   reducedMotionQuery.addEventListener("change", () => {
     if (reducedMotionQuery.matches) resetHeroPointer();
     scheduleHeroPosterMotion();

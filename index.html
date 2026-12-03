@@ -30,6 +30,16 @@
 
     <main>
       <section class="hero" id="top">
+        <div class="hero-visual" role="img" aria-label="呼拉圈精选短剧海报拼贴">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <img class="hero-poster hero-poster-1" decoding="async" src="./assets/posters/poster-01.webp" alt="" aria-hidden="true" />
+          <img class="hero-poster hero-poster-2" decoding="async" src="./assets/posters/poster-02.webp" alt="" aria-hidden="true" />
+          <img class="hero-poster hero-poster-3" decoding="async" src="./assets/posters/poster-03.webp" alt="" aria-hidden="true" />
+          <img class="hero-poster hero-poster-4" decoding="async" src="./assets/posters/poster-04.webp" alt="" aria-hidden="true" />
+          <img class="hero-poster hero-poster-5" decoding="async" src="./assets/posters/poster-05.webp" alt="" aria-hidden="true" />
+          <img class="hero-poster hero-poster-6" decoding="async" src="./assets/posters/poster-06.webp" alt="" aria-hidden="true" />
+          <img class="hero-poster hero-poster-7" decoding="async" src="./assets/posters/poster-07.webp" alt="" aria-hidden="true" />
+        </div>
         <div class="hero-inner">
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-dot"></span>好故事，正在发生</p>
@@ -43,18 +53,7 @@
             </div>
           </div>
 
-          <div class="hero-visual" role="img" aria-label="呼拉圈精选短剧海报拼贴">
-            <div class="hero-glow" aria-hidden="true"></div>
-            <img class="hero-poster hero-poster-1" src="./assets/posters/poster-01.png" alt="" aria-hidden="true" />
-            <img class="hero-poster hero-poster-2" src="./assets/posters/poster-02.png" alt="" aria-hidden="true" />
-            <img class="hero-poster hero-poster-3" src="./assets/posters/poster-03.png" alt="" aria-hidden="true" />
-            <img class="hero-poster hero-poster-4" src="./assets/posters/poster-04.png" alt="" aria-hidden="true" />
-            <img class="hero-poster hero-poster-5" src="./assets/posters/poster-05.png" alt="" aria-hidden="true" />
-            <img class="hero-poster hero-poster-6" src="./assets/posters/poster-06.png" alt="" aria-hidden="true" />
-            <img class="hero-poster hero-poster-7" src="./assets/posters/poster-07.png" alt="" aria-hidden="true" />
-          </div>
         </div>
-        <a class="scroll-cue" href="#experience"><span></span>向下浏览</a>
       </section>
 
       <section class="genre-strip section-shell" aria-label="短剧题材">
@@ -95,74 +94,78 @@
             <div class="stage-spark stage-spark-two" aria-hidden="true">✧</div>
             <div class="stage-ring" aria-hidden="true"></div>
             <figure class="screen-image-wrap">
-              <img id="screen-image" src="./assets/product-home.png" alt="呼拉圈推荐首页：精选短剧与内容推荐" />
+              <img id="screen-image" loading="lazy" decoding="async" width="1572" height="3392" src="./assets/product-home.webp" alt="呼拉圈推荐首页：精选短剧与内容推荐" />
             </figure>
             <p class="stage-caption">真实产品界面 <span>呼拉圈 App</span></p>
           </div>
         </div>
       </section>
 
-      <section class="moments section-shell" id="moments" aria-labelledby="moments-title">
-        <header class="moments-heading">
+      <section class="moments" id="moments" data-current="0" aria-labelledby="moments-title">
+        <header class="moments-heading section-shell">
           <p class="section-kicker">产品亮点</p>
           <h2 id="moments-title">每一步，都接得上故事。</h2>
-          <nav class="moment-nav" aria-label="产品亮点目录">
-            <a href="#feature-discovery">首页推荐</a>
-            <a href="#feature-player">沉浸播放</a>
-            <a href="#feature-detail">剧目详情</a>
-            <a href="#feature-theater">剧场发现</a>
+          <nav class="moment-nav" aria-label="切换产品亮点">
+            <a href="#feature-discovery" aria-label="首页推荐" aria-current="true"></a>
+            <a href="#feature-player" aria-label="沉浸播放"></a>
+            <a href="#feature-detail" aria-label="剧目详情"></a>
+            <a href="#feature-theater" aria-label="剧场发现"></a>
           </nav>
         </header>
 
-        <section class="moment-feature moment-feature-discovery" id="feature-discovery" aria-labelledby="feature-discovery-title">
-          <div class="moment-copy">
-            <span class="moment-label">首页推荐</span>
-            <h3 id="feature-discovery-title">下一部好剧，从首页发现</h3>
-            <p>打开呼拉圈，就能看到本周精选与为你推荐的短剧。想换个口味，也可以从首页进入剧场，按题材继续挑。</p>
-          </div>
-          <div class="moment-stage">
-            <img class="moment-image" src="./assets/product-home.png" alt="呼拉圈推荐首页，展示本周精选和为你推荐的短剧" loading="lazy" />
-          </div>
-        </section>
+        <div class="moment-track" id="moment-track" role="region" aria-label="产品功能卡片" tabindex="0">
+          <section class="moment-feature is-current" id="feature-discovery" aria-labelledby="feature-discovery-title">
+            <div class="moment-stage">
+              <img class="moment-image" decoding="async" width="1572" height="3392" src="./assets/product-home.webp" alt="呼拉圈推荐首页，展示本周精选和为你推荐的短剧" loading="lazy" />
+            </div>
+          </section>
 
-        <section class="moment-feature moment-feature-player" id="feature-player" aria-labelledby="feature-player-title">
-          <div class="moment-copy">
-            <span class="moment-label">沉浸播放</span>
-            <h3 id="feature-player-title">竖屏一开，把注意力交给剧情</h3>
-            <p>全屏观看时，评论、喜欢、追剧与选集都在手边。想换一集，直接从播放页就能选。</p>
-          </div>
-          <div class="moment-stage">
-            <button class="moment-screen" type="button" data-preview-screen="3" aria-label="放大播放界面" aria-haspopup="dialog">
-              <img class="moment-image" src="./assets/product-player.png" alt="" loading="lazy" />
-              <span class="moment-preview-label">放大播放界面 <span aria-hidden="true">↗</span></span>
-            </button>
-          </div>
-        </section>
+          <section class="moment-feature" id="feature-player" aria-labelledby="feature-player-title">
+            <div class="moment-stage">
+              <button class="moment-screen" type="button" data-preview-screen="3" aria-label="放大播放界面" aria-haspopup="dialog">
+                <img class="moment-image" decoding="async" width="1572" height="3392" src="./assets/product-player.webp" alt="" loading="lazy" />
+                <span class="moment-preview-label">放大播放界面 <span aria-hidden="true">↗</span></span>
+              </button>
+            </div>
+          </section>
 
-        <section class="moment-feature moment-feature-detail" id="feature-detail" aria-labelledby="feature-detail-title">
-          <div class="moment-copy">
-            <span class="moment-label">剧目详情</span>
-            <h3 id="feature-detail-title">先了解故事，再选一集入戏</h3>
-            <p>在详情页查看剧情简介、集数与完结状态。选好一集就能开始观看，也可以先加入追剧列表。</p>
-          </div>
-          <div class="moment-stage">
-            <button class="moment-screen" type="button" data-preview-screen="2" aria-label="放大详情界面" aria-haspopup="dialog">
-              <img class="moment-image" src="./assets/product-detail.png" alt="" loading="lazy" />
-              <span class="moment-preview-label">放大详情界面 <span aria-hidden="true">↗</span></span>
-            </button>
-          </div>
-        </section>
+          <section class="moment-feature" id="feature-detail" aria-labelledby="feature-detail-title">
+            <div class="moment-stage">
+              <button class="moment-screen" type="button" data-preview-screen="2" aria-label="放大详情界面" aria-haspopup="dialog">
+                <img class="moment-image" decoding="async" width="1572" height="3392" src="./assets/product-detail.webp" alt="" loading="lazy" />
+                <span class="moment-preview-label">放大详情界面 <span aria-hidden="true">↗</span></span>
+              </button>
+            </div>
+          </section>
 
-        <section class="moment-feature moment-feature-theater" id="feature-theater" aria-labelledby="feature-theater-title">
-          <div class="moment-copy">
-            <span class="moment-label">剧场发现</span>
-            <h3 id="feature-theater-title">今天想看什么？按题材慢慢挑</h3>
-            <p>都市、甜宠、悬疑、治愈，按喜欢的题材浏览短剧。选好分类，就能在同一页比较剧目与集数。</p>
-          </div>
-          <div class="moment-stage">
-            <img class="moment-image" src="./assets/product-theater.png" alt="呼拉圈剧场页，展示题材筛选和短剧列表" loading="lazy" />
-          </div>
-        </section>
+          <section class="moment-feature" id="feature-theater" aria-labelledby="feature-theater-title">
+            <div class="moment-stage">
+              <img class="moment-image" decoding="async" width="1572" height="3392" src="./assets/product-theater.webp" alt="呼拉圈剧场页，展示题材筛选和短剧列表" loading="lazy" />
+            </div>
+          </section>
+        </div>
+        <div class="moment-captions" aria-live="polite">
+            <div class="moment-copy is-current">
+              <span class="moment-label">首页推荐</span>
+              <h3 id="feature-discovery-title">下一部好剧，从首页发现</h3>
+              <p>打开呼拉圈，就能看到本周精选与为你推荐的短剧。想换个口味，也可以从首页进入剧场，按题材继续挑。</p>
+            </div>
+            <div class="moment-copy" aria-hidden="true">
+              <span class="moment-label">沉浸播放</span>
+              <h3 id="feature-player-title">竖屏一开，把注意力交给剧情</h3>
+              <p>全屏观看时，评论、喜欢、追剧与选集都在手边。想换一集，直接从播放页就能选。</p>
+            </div>
+            <div class="moment-copy" aria-hidden="true">
+              <span class="moment-label">剧目详情</span>
+              <h3 id="feature-detail-title">先了解故事，再选一集入戏</h3>
+              <p>在详情页查看剧情简介、集数与完结状态。选好一集就能开始观看，也可以先加入追剧列表。</p>
+            </div>
+            <div class="moment-copy" aria-hidden="true">
+              <span class="moment-label">剧场发现</span>
+              <h3 id="feature-theater-title">今天想看什么？按题材慢慢挑</h3>
+              <p>都市、甜宠、悬疑、治愈，按喜欢的题材浏览短剧。选好分类，就能在同一页比较剧目与集数。</p>
+            </div>
+        </div>
       </section>
 
       <section class="download section-shell" id="download">
