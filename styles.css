@@ -272,18 +272,31 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
 .stage-caption span { color: #9b8995; font-size: 10px; font-weight: 500; }
 
 .moments {
-  --moment-tone: #efbad3;
+  --moment-tone: #f3dce8;
+  --moment-light-shift: -10%;
   --feature-copy: #4d3344;
   --feature-accent: #922152;
+  position: relative;
+  isolation: isolate;
   padding-block: clamp(44px, 6vw, 80px) clamp(56px, 8vw, 112px);
-  background: linear-gradient(to bottom, var(--paper), transparent 16%, transparent 84%, var(--paper)),
-    var(--moment-tone);
-  transition: background-color .7s ease, color .45s ease;
+  background-color: var(--moment-tone);
+  background-image: linear-gradient(to bottom, var(--paper), transparent 16%, transparent 84%, var(--paper));
+  transition: background-color .85s cubic-bezier(.25,.65,.35,1);
   margin-bottom: clamp(24px, 4vw, 56px);
 }
-.moments[data-current="1"] { --moment-tone: #b5b7dc; --feature-copy: #332f51; --feature-accent: #46327a; }
-.moments[data-current="2"] { --moment-tone: #edbaaa; --feature-copy: #522f26; --feature-accent: #853e31; }
-.moments[data-current="3"] { --moment-tone: #acd6d2; --feature-copy: #203e42; --feature-accent: #295c61; }
+.moments::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8% 14% 14%;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.64), transparent 69%);
+  transform: translateX(var(--moment-light-shift));
+  transition: transform 1s cubic-bezier(.25,.65,.35,1);
+}
+.moments[data-current="1"] { --moment-tone: #e0e4f4; --moment-light-shift: -3%; --feature-copy: #332f51; --feature-accent: #46327a; }
+.moments[data-current="2"] { --moment-tone: #f4e2d9; --moment-light-shift: 4%; --feature-copy: #522f26; --feature-accent: #853e31; }
+.moments[data-current="3"] { --moment-tone: #dceee9; --moment-light-shift: 10%; --feature-copy: #203e42; --feature-accent: #295c61; }
 .moments-heading { margin-bottom: clamp(22px, 4vw, 46px); text-align: center; }
 .moments-heading .section-kicker { justify-content: center; margin-bottom: 14px; }
 .moments h2 { font-size: clamp(30px, 4.6vw, 58px); text-wrap: balance; }
