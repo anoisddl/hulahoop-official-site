@@ -134,6 +134,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
 }
 .hero .eyebrow { transform-origin: center; transition: opacity 1.25s cubic-bezier(.22,1,.36,1), transform 1.4s cubic-bezier(.22,1,.36,1), filter 1.25s cubic-bezier(.22,1,.36,1); }
 .hero-lede { max-width: 620px; margin: 23px auto 0; color: rgba(255,255,255,.67); font-size: 16px; line-height: 1.85; transform-origin: center; transition: opacity 1.4s cubic-bezier(.22,1,.36,1), transform 1.55s cubic-bezier(.22,1,.36,1), filter 1.35s cubic-bezier(.22,1,.36,1); }
+.hero-lede-intro { display: block; color: rgba(255,255,255,.9); font-size: 1.125em; font-weight: 650; line-height: 1.55; }
+.hero-lede-details { display: block; margin-top: 5px; }
+.hero-lede-details > span { display: inline-block; }
 .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
 .button {
   display: inline-flex;
