@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="呼拉圈，为喜欢短剧的你精选好故事。从首页推荐、剧场发现到沉浸播放，遇见下一部心动短剧。" />
+    <title>呼拉圈 — 好故事，正在发生</title>
+    <link rel="icon" href="./assets/hula-icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/hula-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="呼拉圈首页">
+        <img class="brand-mark" src="./assets/hula-icon.png" alt="" aria-hidden="true" />
+        <span class="brand-name">呼拉圈</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-en">HULA HOOP</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#experience">产品界面</a>
+        <a href="#moments">产品亮点</a>
+        <a href="#download">下载</a>
+      </nav>
+
+      <a class="header-cta" href="#download">获取呼拉圈</a>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span>好故事，正在发生</p>
+            <h1>下一部好剧，<br /><span>就在呼拉圈。</span></h1>
+            <p class="hero-lede">
+              都市、悬疑、甜宠、青春……总有一段故事，刚好对上你的心意。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-light" href="#download">下载呼拉圈</a>
+              <a class="button button-outline" href="#experience">看看产品功能</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" role="img" aria-label="呼拉圈精选短剧海报拼贴">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <img class="hero-poster hero-poster-1" src="./assets/posters/poster-01.png" alt="" aria-hidden="true" />
+            <img class="hero-poster hero-poster-2" src="./assets/posters/poster-02.png" alt="" aria-hidden="true" />
+            <img class="hero-poster hero-poster-3" src="./assets/posters/poster-03.png" alt="" aria-hidden="true" />
+            <img class="hero-poster hero-poster-4" src="./assets/posters/poster-04.png" alt="" aria-hidden="true" />
+            <img class="hero-poster hero-poster-5" src="./assets/posters/poster-05.png" alt="" aria-hidden="true" />
+            <img class="hero-poster hero-poster-6" src="./assets/posters/poster-06.png" alt="" aria-hidden="true" />
+            <img class="hero-poster hero-poster-7" src="./assets/posters/poster-07.png" alt="" aria-hidden="true" />
+          </div>
+        </div>
+        <a class="scroll-cue" href="#experience"><span></span>向下浏览</a>
+      </section>
+
+      <section class="genre-strip section-shell" aria-label="短剧题材">
+        <p>从喜欢的题材开始</p>
+        <ul>
+          <li>都市悬疑</li>
+          <li>甜宠心动</li>
+          <li>情感治愈</li>
+          <li>青春成长</li>
+        </ul>
+      </section>
+
+      <section class="experience section-shell" id="experience">
+        <div class="section-heading">
+          <p class="section-kicker">PRODUCT TOUR <span>01—04</span></p>
+          <h2>从第一眼心动，<br /><em>到下一集继续。</em></h2>
+          <p>从首页精选、剧场发现，到剧目详情与沉浸播放，看看呼拉圈 App 的真实页面。</p>
+        </div>
+
+        <div class="screen-tour">
+          <div class="screen-tour-copy">
+            <div class="screen-tabs" role="tablist" aria-label="呼拉圈产品页面">
+              <button class="screen-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="screen-panel" data-screen="0">推荐首页</button>
+              <button class="screen-tab" type="button" role="tab" aria-selected="false" aria-controls="screen-panel" data-screen="1">剧场发现</button>
+              <button class="screen-tab" type="button" role="tab" aria-selected="false" aria-controls="screen-panel" data-screen="2">剧目详情</button>
+              <button class="screen-tab" type="button" role="tab" aria-selected="false" aria-controls="screen-panel" data-screen="3">沉浸播放</button>
+            </div>
+            <div class="screen-description" id="screen-panel" role="tabpanel" aria-live="polite" aria-labelledby="screen-tab-0">
+              <p class="screen-index">SCREEN 01 <span>·</span> HOME</p>
+              <h3 id="screen-title">今天想看的，<br />从精选开始。</h3>
+              <p id="screen-copy">打开首页，浏览本周精选与推荐短剧，发现下一部心动故事。</p>
+              <div class="screen-meta"><span class="meta-mark"></span><span id="screen-meta">推荐首页</span></div>
+            </div>
+          </div>
+
+          <div class="screen-stage">
+            <div class="stage-spark stage-spark-one" aria-hidden="true">✦</div>
+            <div class="stage-spark stage-spark-two" aria-hidden="true">✧</div>
+            <div class="stage-ring" aria-hidden="true"></div>
+            <figure class="screen-image-wrap">
+              <img id="screen-image" src="./assets/product-home.png" alt="呼拉圈推荐首页：精选短剧与内容推荐" />
+            </figure>
+            <p class="stage-caption">真实产品界面 <span>呼拉圈 App</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="moments section-shell" id="moments" aria-labelledby="moments-title">
+        <header class="moments-heading">
+          <p class="section-kicker">产品亮点</p>
+          <h2 id="moments-title">每一步，都接得上故事。</h2>
+          <nav class="moment-nav" aria-label="产品亮点目录">
+            <a href="#feature-discovery">首页推荐</a>
+            <a href="#feature-player">沉浸播放</a>
+            <a href="#feature-detail">剧目详情</a>
+            <a href="#feature-theater">剧场发现</a>
+          </nav>
+        </header>
+
+        <section class="moment-feature moment-feature-discovery" id="feature-discovery" aria-labelledby="feature-discovery-title">
+          <div class="moment-copy">
+            <span class="moment-label">首页推荐</span>
+            <h3 id="feature-discovery-title">下一部好剧，从首页发现</h3>
+            <p>打开呼拉圈，就能看到本周精选与为你推荐的短剧。想换个口味，也可以从首页进入剧场，按题材继续挑。</p>
+          </div>
+          <div class="moment-stage">
+            <img class="moment-image" src="./assets/product-home.png" alt="呼拉圈推荐首页，展示本周精选和为你推荐的短剧" loading="lazy" />
+          </div>
+        </section>
+
+        <section class="moment-feature moment-feature-player" id="feature-player" aria-labelledby="feature-player-title">
+          <div class="moment-copy">
+            <span class="moment-label">沉浸播放</span>
+            <h3 id="feature-player-title">竖屏一开，把注意力交给剧情</h3>
+            <p>全屏观看时，评论、喜欢、追剧与选集都在手边。想换一集，直接从播放页就能选。</p>
+          </div>
+          <div class="moment-stage">
+            <button class="moment-screen" type="button" data-preview-screen="3" aria-label="放大播放界面" aria-haspopup="dialog">
+              <img class="moment-image" src="./assets/product-player.png" alt="" loading="lazy" />
+              <span class="moment-preview-label">放大播放界面 <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="moment-feature moment-feature-detail" id="feature-detail" aria-labelledby="feature-detail-title">
+          <div class="moment-copy">
+            <span class="moment-label">剧目详情</span>
+            <h3 id="feature-detail-title">先了解故事，再选一集入戏</h3>
+            <p>在详情页查看剧情简介、集数与完结状态。选好一集就能开始观看，也可以先加入追剧列表。</p>
+          </div>
+          <div class="moment-stage">
+            <button class="moment-screen" type="button" data-preview-screen="2" aria-label="放大详情界面" aria-haspopup="dialog">
+              <img class="moment-image" src="./assets/product-detail.png" alt="" loading="lazy" />
+              <span class="moment-preview-label">放大详情界面 <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="moment-feature moment-feature-theater" id="feature-theater" aria-labelledby="feature-theater-title">
+          <div class="moment-copy">
+            <span class="moment-label">剧场发现</span>
+            <h3 id="feature-theater-title">今天想看什么？按题材慢慢挑</h3>
+            <p>都市、甜宠、悬疑、治愈，按喜欢的题材浏览短剧。选好分类，就能在同一页比较剧目与集数。</p>
+          </div>
+          <div class="moment-stage">
+            <img class="moment-image" src="./assets/product-theater.png" alt="呼拉圈剧场页，展示题材筛选和短剧列表" loading="lazy" />
+          </div>
+        </section>
+      </section>
+
+      <section class="download section-shell" id="download">
+        <div class="download-glow" aria-hidden="true"></div>
+        <div class="download-copy">
+          <p class="section-kicker">YOUR NEXT EPISODE</p>
+          <h2>故事还没结束，<br /><span>我们下一集见。</span></h2>
+          <p>呼拉圈客户端的下载入口正在准备中。开放后，可在这里选择对应平台获取应用。</p>
+        </div>
+        <div class="download-options">
+          <button class="download-option" type="button" data-platform="iOS">
+            <span class="platform-mark" aria-hidden="true"></span>
+            <span class="platform-label"><b>iOS 版本</b><small>即将开放</small></span>
+            <span class="platform-status" aria-hidden="true">准备中</span>
+          </button>
+          <button class="download-option" type="button" data-platform="Android">
+            <span class="platform-mark android-mark" aria-hidden="true"></span>
+            <span class="platform-label"><b>Android 版本</b><small>即将开放</small></span>
+            <span class="platform-status" aria-hidden="true">准备中</span>
+          </button>
+          <p class="download-fineprint">正式商店或安装包链接确认后，这里即可接入。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="#top" aria-label="返回呼拉圈首页">
+        <img class="brand-mark" src="./assets/hula-icon.png" alt="" aria-hidden="true" />
+        <span class="brand-name">呼拉圈</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-en">HULA HOOP</span>
+      </a>
+      <p>好故事，值得再多一刻。</p>
+      <span class="copyright">© 2026 呼拉圈</span>
+    </footer>
+
+    <dialog class="download-dialog" id="download-dialog" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="关闭窗口">×</button>
+      </form>
+      <img class="dialog-icon" src="./assets/hula-icon.png" alt="" aria-hidden="true" />
+      <p class="dialog-kicker">呼拉圈客户端</p>
+      <h2 id="dialog-title">下载入口即将开放</h2>
+      <p id="dialog-copy">客户端的官方安装链接尚未接入。开放后，我们会在这里提供安全的下载入口。</p>
+      <button class="button button-dark" type="button" data-close-dialog>知道了</button>
+    </dialog>
+
+    <dialog class="screen-preview" id="screen-preview" aria-labelledby="screen-preview-title">
+      <header class="screen-preview-header">
+        <h2 id="screen-preview-title">产品界面</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="关闭截图预览" autofocus>×</button>
+        </form>
+      </header>
+      <img id="screen-preview-image" alt="" />
+      <div class="screen-preview-nav">
+        <button type="button" data-preview-step="-1">上一张</button>
+        <span id="screen-preview-position" aria-live="polite"></span>
+        <button type="button" data-preview-step="1">下一张</button>
+      </div>
+    </dialog>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
