@@ -279,7 +279,7 @@ function watchProductCopy() {
     });
   }, { threshold: .16, rootMargin: "0px 0px -24px" });
 
-  document.querySelectorAll(".experience .section-heading, .moments-heading, .download-copy")
+  document.querySelectorAll(".experience .section-heading, .moments-heading, .brand-positioning-copy, .download-copy")
     .forEach((block) => reveal.observe(block));
 }
 
