@@ -1,90 +1,25 @@
 const screens = [
   {
-    title: "今天想看的，<br>从精选开始。",
-    copy: "打开首页，浏览本周精选与推荐短剧，发现下一部心动故事。",
     meta: "推荐首页",
-    code: "01",
-    name: "HOME",
     src: "./assets/product-home.webp",
     alt: "呼拉圈推荐首页：精选短剧与内容推荐"
   },
   {
-    title: "按喜欢的题材，<br>慢慢挑一部。",
-    copy: "进入剧场浏览不同类型的短剧，找到此刻最想看的故事。",
     meta: "剧场发现",
-    code: "02",
-    name: "THEATER",
     src: "./assets/product-theater.webp",
     alt: "呼拉圈剧场发现页：题材分类与短剧推荐"
   },
   {
-    title: "先了解这部剧，<br>再决定入戏。",
-    copy: "查看剧目介绍与集数信息，选好故事就开始追。",
     meta: "剧目详情",
-    code: "03",
-    name: "DRAMA DETAIL",
     src: "./assets/product-detail.webp",
     alt: "呼拉圈剧目详情页：剧集介绍与选集信息"
   },
   {
-    title: "竖屏展开，<br>剧情就在眼前。",
-    copy: "进入沉浸播放，让每一段故事都在屏幕中继续发生。",
     meta: "沉浸播放",
-    code: "04",
-    name: "IMMERSIVE PLAYER",
     src: "./assets/product-player.webp",
     alt: "呼拉圈沉浸播放页：竖屏短剧观看界面"
   }
 ];
-
-const tabs = Array.from(document.querySelectorAll(".screen-tab"));
-const image = document.getElementById("screen-image");
-const imageWrap = document.querySelector(".screen-image-wrap");
-const title = document.getElementById("screen-title");
-const copy = document.getElementById("screen-copy");
-const meta = document.getElementById("screen-meta");
-const index = document.querySelector(".screen-index");
-const panel = document.getElementById("screen-panel");
-let activeScreen = 0;
-let imageTimer;
-
-function selectScreen(nextIndex) {
-  const screen = screens[nextIndex];
-  if (!screen || nextIndex === activeScreen) return;
-
-  activeScreen = nextIndex;
-  tabs.forEach((tab, position) => {
-    const active = position === nextIndex;
-    tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-selected", String(active));
-  });
-
-  panel.setAttribute("aria-labelledby", "screen-tab-" + nextIndex);
-  imageWrap.classList.add("is-changing");
-  window.clearTimeout(imageTimer);
-  imageTimer = window.setTimeout(() => {
-    image.src = screen.src;
-    image.alt = screen.alt;
-    title.innerHTML = screen.title;
-    copy.textContent = screen.copy;
-    meta.textContent = screen.meta;
-    index.innerHTML = "SCREEN " + screen.code + " <span>·</span> " + screen.name;
-    imageWrap.classList.remove("is-changing");
-  }, 130);
-}
-
-tabs.forEach((tab, position) => {
-  tab.id = "screen-tab-" + position;
-  tab.addEventListener("click", () => selectScreen(position));
-  tab.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    const offset = event.key === "ArrowRight" ? 1 : -1;
-    const next = (position + offset + tabs.length) % tabs.length;
-    tabs[next].focus();
-    selectScreen(next);
-  });
-});
 
 const screenPreview = document.getElementById("screen-preview");
 const previewTitle = document.getElementById("screen-preview-title");
@@ -279,7 +214,7 @@ function watchProductCopy() {
     });
   }, { threshold: .16, rootMargin: "0px 0px -24px" });
 
-  document.querySelectorAll(".experience .section-heading, .moments-heading, .brand-positioning-copy, .download-copy")
+  document.querySelectorAll(".moments-heading, .brand-positioning-copy, .download-copy")
     .forEach((block) => reveal.observe(block));
 }
 
