@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("./assets/fonts/ma-shan-zheng-slogan.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #17141b;
@@ -131,6 +139,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
   background-clip: text;
   transition: background-position 1.6s cubic-bezier(.22,1,.36,1);
   -webkit-text-fill-color: transparent;
+}
+.hero h1.hero-slogan {
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", "Kaiti SC", serif;
+  font-size: clamp(72px, 7.4vw, 96px);
+  font-weight: 400;
+  letter-spacing: .025em;
+  line-height: 1.35;
+}
+.hero h1.hero-slogan span {
+  color: #f19abc;
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 .hero .eyebrow { transform-origin: center; transition: opacity 1.25s cubic-bezier(.22,1,.36,1), transform 1.4s cubic-bezier(.22,1,.36,1), filter 1.25s cubic-bezier(.22,1,.36,1); }
 .hero-lede { max-width: 620px; margin: 23px auto 0; color: rgba(255,255,255,.67); font-size: 16px; line-height: 1.85; transform-origin: center; transition: opacity 1.4s cubic-bezier(.22,1,.36,1), transform 1.55s cubic-bezier(.22,1,.36,1), filter 1.35s cubic-bezier(.22,1,.36,1); }
@@ -516,6 +536,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
   .hero { min-height: max(760px, calc(100svh - 72px)); }
   .hero-inner { width: min(100% - 40px, 820px); min-height: inherit; padding: 48px 0 56px; }
   .hero h1 { font-size: clamp(51px, 7.6vw, 76px); }
+  .hero h1.hero-slogan { font-size: clamp(58px, 7.6vw, 76px); }
   .hero-lede { max-width: 520px; font-size: 15px; }
   .hero-poster-1 { top: 17%; left: -2%; width: min(21%, 180px); }
   .hero-poster-2 { top: 1%; left: 22%; width: min(12%, 100px); }
@@ -539,6 +560,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
   .hero-copy { width: 100%; margin: 0 auto; padding: 0; }
   .eyebrow { justify-content: center; margin-bottom: 15px; font-size: 9px; }
   .hero h1 { font-size: clamp(43px, 11.5vw, 58px); line-height: 1.16; }
+  .hero h1.hero-slogan { font-size: clamp(42px, 12vw, 52px); letter-spacing: .02em; line-height: 1.38; }
   .hero-lede { max-width: 350px; margin: 15px auto 0; font-size: 15px; line-height: 1.75; }
   .hero-actions { gap: 9px; margin-top: 21px; }
   .button { min-height: 46px; padding: 0 18px; font-size: 12px; }
