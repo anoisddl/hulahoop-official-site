@@ -364,16 +364,24 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
 }
 
 .brand-positioning {
-  padding-block: clamp(58px, 8vw, 104px);
-  background:
-    radial-gradient(ellipse at 18% 30%, rgba(255,226,239,.7), transparent 42%),
-    linear-gradient(145deg, #fff 10%, #fff8fb 100%);
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 50vw, 780px);
+  padding-block: clamp(56px, 7vw, 90px);
+  overflow: hidden;
+  background-color: #fff7fb;
+  background-image: linear-gradient(90deg, rgba(255,250,253,.3), transparent 54%), url("./assets/brand-positioning-background.png");
+  background-position: center, center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 .brand-positioning-inner {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 78px);
+  display: block;
+}
+.brand-positioning-copy {
+  max-width: 500px;
+  position: relative;
+  z-index: 1;
 }
 .brand-positioning-copy .section-kicker { justify-content: flex-start; margin-bottom: 16px; }
 .brand-positioning-copy h2 {
@@ -388,10 +396,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
 .brand-positioning-lede { max-width: 31em; margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.9; }
 .brand-positioning-points { display: flex; flex-wrap: wrap; gap: 9px; margin: 25px 0 0; padding: 0; list-style: none; }
 .brand-positioning-points li { min-height: 38px; padding: 10px 13px; color: #87365c; background: rgba(255,255,255,.8); border: 1px solid #f0dce6; border-radius: 999px; font-size: 12px; font-weight: 650; }
-.brand-positioning-art { display: grid; gap: 10px; margin: 0; padding: 13px; overflow: hidden; background: #fff; border: 1px solid #f1e4ea; border-radius: 26px; box-shadow: 0 22px 54px rgba(78,35,60,.08); }
-.brand-positioning-art img { width: 100%; height: auto; border-radius: 17px; }
-.brand-positioning-art figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; padding: 5px 7px 3px; color: var(--muted); font-size: 12px; }
-.brand-positioning-art figcaption span { color: #bc5689; font-weight: 700; }
 
 .download {
   position: relative;
@@ -550,16 +554,22 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ff82bf; outline-offs
   .moments { padding-block: 16px 82px; }
   .moment-track { --card-width: clamp(124px, 46vw, 192px); --card-gap: 14px; }
   .moment-copy h3 { margin: 10px 0 12px; }
-  .brand-positioning { padding-block: 54px; }
-  .brand-positioning-inner { grid-template-columns: 1fr; gap: 25px; }
+  .brand-positioning {
+    min-height: 0;
+    padding-block: 54px 280px;
+    background-image:
+      linear-gradient(180deg, #fff9fc 0%, rgba(255,249,252,.96) 48%, rgba(255,249,252,.08) 76%),
+      url("./assets/brand-positioning-background.png"),
+      linear-gradient(145deg, #fff 10%, #fff8fb 100%);
+    background-position: center, right bottom, center;
+    background-size: 100% 100%, auto 310px, 100% 100%;
+  }
+  .brand-positioning-copy { max-width: 100%; }
   .brand-positioning-copy .section-kicker { margin-bottom: 12px; font-size: 9px; }
   .brand-positioning-copy h2 { font-size: clamp(36px, 10vw, 44px); }
   .brand-positioning-lede { margin-top: 14px; font-size: 14px; }
   .brand-positioning-points { gap: 7px; margin-top: 19px; }
   .brand-positioning-points li { min-height: 35px; padding: 9px 10px; font-size: 10px; }
-  .brand-positioning-art { gap: 8px; padding: 10px; border-radius: 22px; }
-  .brand-positioning-art img { border-radius: 15px; }
-  .brand-positioning-art figcaption { font-size: 11px; }
   .download { display: block; min-height: 0; margin-bottom: 54px; padding: 37px 25px 29px; border-radius: 22px; }
   .download h2 { font-size: 38px; }
   .download-copy > p:last-child { font-size: 12px; }
